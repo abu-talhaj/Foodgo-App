@@ -1,9 +1,13 @@
-import 'package:abu_talhaj/screens/bottom_nav_bar_screen.dart';
 import 'package:abu_talhaj/screens/logo_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+
   runApp(const MyApp());
 }
 
@@ -17,9 +21,8 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       designSize: Size(430, 932),
       builder: (context, child) {
-        return MaterialApp(home: child);
+        return MaterialApp(debugShowCheckedModeBanner: false, home: child);
       },
-      // child: BottomNavBarScreen(),
       child: LogoScreen(),
     );
   }

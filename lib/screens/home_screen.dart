@@ -1,8 +1,11 @@
 import 'package:abu_talhaj/const/all_colors.dart';
 import 'package:abu_talhaj/const/all_styles.dart';
+import 'package:abu_talhaj/controller/favourite_controller.dart';
+import 'package:abu_talhaj/model/favourite_model.dart';
 import 'package:abu_talhaj/screens/details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,6 +16,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   TextEditingController searchClt = TextEditingController();
+  final FavouriteController favouriteController = Get.put(FavouriteController());
+
+  @override
+  void dispose() {
+    super.dispose();
+    searchClt.dispose();
+  }
+
   List<String> text = [
     "All",
     "Combos",
@@ -309,7 +320,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             text: ber["text"],
                             title: ber["title"],
                             subtitle: ber["subtitle"],
-                            rating: ber["rating"].toString(),),
+                            rating: ber["rating"].toString(),
+                          ),
                         ),
                       );
                     },
@@ -349,9 +361,30 @@ class _HomeScreenState extends State<HomeScreen> {
                                         Text(ber["rating"]),
                                       ],
                                     ),
-                                    Icon(
-                                      Icons.favorite_border,
-                                      color: Colors.grey,
+                                    IconButton(
+                                      icon: Icon(
+                                        favouriteController.isFavourite(ber["title"])
+                                            ? Icons.favorite
+                                            : Icons.favorite_border,
+                                        color: Colors.red,
+                                      ),
+                                      onPressed: () {
+                                        FavouriteModel item = FavouriteModel(
+                                          image: ber["images"],
+                                          text: ber["text"],
+                                          title: ber["title"],
+                                          subtitle: ber["subtitle"],
+                                          rating: ber["rating"],
+                                        );
+
+                                        if (favouriteController.isFavourite(ber["title"])) {
+                                          int index = favouriteController.favList
+                                              .indexWhere((e) => e.title == ber["title"]);
+                                          favouriteController.removeFavourite(index);
+                                        } else {
+                                          favouriteController.addFavourite(item);
+                                        }
+                                      },
                                     ),
                                   ],
                                 ),

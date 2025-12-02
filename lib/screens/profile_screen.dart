@@ -1,3 +1,4 @@
+
 import 'package:abu_talhaj/const/all_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,6 +15,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   TextEditingController emailClt = TextEditingController();
   TextEditingController addressClt = TextEditingController();
   TextEditingController passClt = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    nameClt.dispose();
+    emailClt.dispose();
+    addressClt.dispose();
+    passClt.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +131,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   ElevatedButton(
                                     onPressed: () {},
